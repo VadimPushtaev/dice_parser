@@ -4,7 +4,7 @@ import random
 
 from dice_parser.modifier import DiceModifier
 
-GAME_RANDOM = random.Random()  # noqa: S311
+GAME_RANDOM = random.Random()  # ruff: ignore[suspicious-non-cryptographic-random-usage]
 
 
 def roll_game_die(size: int) -> int:

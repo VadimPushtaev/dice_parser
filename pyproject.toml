@@ -11,13 +11,13 @@ packages = [{ include = "dice_parser" }]
 
 [tool.poetry.dependencies]
 python = ">=3.12,<4.0"
-lark = ">=1.1.9"
+lark = ">=1.3.1"
 
 [tool.poetry.group.dev.dependencies]
-mypy = ">=1.9"
-pre-commit = ">=4.0"
-pytest = ">=8.0"
-ruff = ">=0.14"
+mypy = ">=2.4.1"
+pre-commit = ">=4.7.0"
+pytest = ">=9.2.0"
+ruff = ">=0.17.6"
 
 [tool.ruff]
 line-length = 88
@@ -27,16 +27,16 @@ preview = true
 [tool.ruff.lint]
 select = ["ALL"]
 ignore = [
-    "CPY001", # missing-copyright-notice: project does not require file headers
-    "DOC201", # return-not-documented: terse docstrings are enough here
-    "PLR6301", # no-self-use: instance methods may keep self for consistency
+    "missing-copyright-notice", # project does not require file headers
+    "docstring-missing-returns", # terse docstrings are enough here
+    "no-self-use", # instance methods may keep self for consistency
 ]
 
 [tool.ruff.lint.per-file-ignores]
 "tests/**/*.py" = [
-    "S101", # assert: pytest uses plain asserts for test expectations
-    "SLF001", # private-member-access: tests may exercise internals directly
-    "PLR2004", # magic-value-comparison: test data is clearer inline
+    "assert", # pytest uses plain asserts for test expectations
+    "private-member-access", # tests may exercise internals directly
+    "magic-value-comparison", # test data is clearer inline
 ]
 
 [tool.mypy]
@@ -66,5 +66,5 @@ enable_error_code = [
 ]
 
 [build-system]
-requires = ["poetry-core>=1.0.0"]
+requires = ["poetry-core>=2.5.0"]
 build-backend = "poetry.core.masonry.api"
